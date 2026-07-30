@@ -75,8 +75,16 @@
 
 
 
-(setq doom-font (font-spec :family "Iosevka Custom" :size 18 :weight 'semi-bold)
-     doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
+(setq doom-font (font-spec :family "Iosevka Custom" :size 18 :weight 'semi-bold))
+     ;; doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
+
+
+;; (setq doom-font (font-spec :family "JetBrains Mono Freeze" :size 18 :weight 'semi-bold :dpi 300))
+;; ;;      doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
+
+;; (setq doom-theme 'gruber-darker)
+(setq doom-theme 'gruber-darker-plusplus)
+;; (setq doom-theme 'catppuccin)
 
 ;; (setq doom-font (font-spec :family "Iosevka Custom" :size 16 :weight 'semi-light)
 ;;      doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
@@ -85,8 +93,6 @@
 (after! eglot :config (set-eglot-client! 'c++-mode '( "clangd" "--background-index" "-j=32" "--query-driver=/usr/bin/**/clang-*,/bin/clang,/bin/clang++,/usr/bin/gcc,/usr/bin/g++" "--clang-tidy" "--clang-tidy-checks=*" "--all-scopes-completion" "--cross-file-rename" "--completion-style=detailed" "--header-insertion-decorators" "--header-insertion=iwyu" "--pch-storage=memory" )))
 (after! eglot :config (set-eglot-client! 'cc-mode '( "clangd" "--background-index" "-j=32" "--query-driver=/usr/bin/**/clang-*,/bin/clang,/bin/clang++,/usr/bin/gcc,/usr/bin/g++" "--clang-tidy" "--clang-tidy-checks=*" "--all-scopes-completion" "--cross-file-rename" "--completion-style=detailed" "--header-insertion-decorators" "--header-insertion=iwyu" "--pch-storage=memory" )))
 
-;; (setq doom-theme 'gruber-darker)
-(setq doom-theme 'gruber-darker-plusplus)
 ;; (setq doom-theme 'catppuccin)
 (setq doc-view-continuous t)
 
@@ -157,6 +163,8 @@
     '(lsp-face-semhl-constant :italic t)
     '(lsp-face-semhl-parameter :italic t)))
 
+(custom-set-faces! '(whitespace-indentation :foreground nil :background nil))
+
 (add-hook 'c++-mode-hook 'my/cpp-highlights)
 (add-hook 'c++-ts-mode-hook 'my/cpp-highlights)
 (dtrt-indent-global-mode t)
@@ -164,14 +172,26 @@
 (setq treesit-load-name-override-list '((c++ "libtree-sitter-cpp")))
 (setq treesit-extra-load-path (list (concat doom-user-dir "treesitter/")))
 
-(with-eval-after-load 'lsp-mode
+(use-package! lsp-mode
+  :config
   (lsp-register-client
-   (make-lsp-client
-    :new-connection (lsp-stdio-connection "roslyn-language-server" "--stdio")
-    :activation-fn (lsp-activate-on "csharp" "cs")
-    :server-id 'roslyn))
-  (setq lsp-disabled-clients (append lsp-disabled-clients (list "csharp-roslyn"))))
+  (make-lsp-client
+    :new-connection (lsp-stdio-connection '("csharp-ls" "--features" "razor-support"))
+    :activation-fn (lsp-activate-on "csharp" "cs" "razor" "cshtml")
+    :server-id 'csharp-ls))
+  (add-to-list 'lsp-language-id-configuration '("\\.razor" . "razor"))
+    (setq lsp-disabled-clients (append lsp-disabled-clients (list "csharp-roslyn")))
+    )
 
+
+(use-package! web-mode
+  ;; :defer t
+  :config (add-to-list 'auto-mode-alist '("\\.html?\\'" . web-mode))
+    (add-to-list 'auto-mode-alist '("\\.cshtml?\\'" . web-mode))
+    (add-to-list 'auto-mode-alist '("\\.svelte?\\'" . web-mode))
+    (setq web-mode-engines-alist '(("razor"    . "\\.cshtml\\'")
+                                   ("blade"  . "\\.blade\\.")
+                                   ("svelte" . "\\.svelte\\."))))
 
 
 (with-eval-after-load 'helm
@@ -179,3 +199,7 @@
   (setq helm-move-to-line-cycle-in-source nil)
   (define-key helm-find-files-map (kbd "<C-backspace>") 'helm-find-files-up-one-level))
 (setq helm-autoresize-max-height 70)
+
+(company-posframe-mode)
+(setq scroll-margin 7)
+(setq scroll-conservatively 101)

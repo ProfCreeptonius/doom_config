@@ -21,9 +21,9 @@
        ;;layout            ; auie,ctsrnm is the superior home row
 
        :completion
-       ;; company           ; the ultimate code completion backend
+       company           ; the ultimate code completion backend
        ;; (corfu +fussy)  ; complete with cap(f), cape and a flying feather!
-       (helm +fuzzy +icons)              ; the *other* search engine for love and life
+       ;; (helm +fuzzy +icons)              ; the *other* search engine for love and life
        ;;ido               ; the other *other* search engine...
        ;; (ivy +fuzzy)               ; a search engine for love and life
        vertico           ; the search engine of the future

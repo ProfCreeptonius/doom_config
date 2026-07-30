@@ -58,3 +58,5 @@
 (package! drag-stuff)
 (package! fussy)
 (package! fzf-native)
+(package! company-posframe)
+(package! web-mode)
