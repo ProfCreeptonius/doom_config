@@ -75,16 +75,16 @@
 
 
 
-(setq doom-font (font-spec :family "Iosevka Custom" :size 18 :weight 'semi-bold))
+;; (setq doom-font (font-spec :family "Iosevka Custom" :size 18 :weight 'semi-bold))
      ;; doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
 
 
-;; (setq doom-font (font-spec :family "JetBrains Mono Freeze" :size 18 :weight 'semi-bold :dpi 300))
+(setq doom-font (font-spec :family "JetBrains Mono Freeze" :size 18 :weight 'semi-bold :dpi 300))
 ;; ;;      doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
 
 ;; (setq doom-theme 'gruber-darker)
-(setq doom-theme 'gruber-darker-plusplus)
-;; (setq doom-theme 'catppuccin)
+;; (setq doom-theme 'gruber-darker-plusplus)
+(setq doom-theme 'catppuccin)
 
 ;; (setq doom-font (font-spec :family "Iosevka Custom" :size 16 :weight 'semi-light)
 ;;      doom-variable-pitch-font (font-spec :family "Recursive" :size 16))
@@ -96,7 +96,7 @@
 ;; (setq doom-theme 'catppuccin)
 (setq doc-view-continuous t)
 
-(setq shell-file-name (executable-find "zsh"))
+(setq shell-file-name (executable-find "bash"))
 (setq-default vterm-shell "/usr/bin/bash")
       (setq-default explicit-shell-file-name "/usr/bin/pwsh")
 
@@ -165,8 +165,8 @@
 
 (custom-set-faces! '(whitespace-indentation :foreground nil :background nil))
 
-(add-hook 'c++-mode-hook 'my/cpp-highlights)
-(add-hook 'c++-ts-mode-hook 'my/cpp-highlights)
+;; (add-hook 'c++-mode-hook 'my/cpp-highlights)
+;; (add-hook 'c++-ts-mode-hook 'my/cpp-highlights)
 (dtrt-indent-global-mode t)
 
 (setq treesit-load-name-override-list '((c++ "libtree-sitter-cpp")))
@@ -203,3 +203,4 @@
 (company-posframe-mode)
 (setq scroll-margin 7)
 (setq scroll-conservatively 101)
+(setq lsp-semantic-tokens-apply-modifiers nil)
